@@ -32,8 +32,11 @@
 #
 # Init
 #
-	# Initialize systemd
-	exec systemctl --user import-environment WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP SWAYSOCK I3SOCK XCURSOR_SIZE XCURSOR_THEME SSH_AUTH_SOCK
+	# Initialize systemd. Then restart the portals if they survived a previous sway:
+	# a frontend left over from the old session offers no screen capture
+	# (AvailableSourceTypes=0) until restarted. exec, not exec_always, so a reload
+	# never kills a live share. (2026-11-27)
+	exec systemctl --user import-environment WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP SWAYSOCK I3SOCK XCURSOR_SIZE XCURSOR_THEME SSH_AUTH_SOCK && systemctl --user try-restart xdg-desktop-portal xdg-desktop-portal-wlr xdg-desktop-portal-gtk
 	exec swaymsg -t subscribe '["shutdown"]' && systemctl --user stop sway-session.target
 	exec_always systemctl --user restart sway-session.target
 
