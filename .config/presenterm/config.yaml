@@ -19,3 +19,12 @@ options:
   # Don't error out on unknown front matter keys (e.g. Obsidian properties
   # like tags/aliases living in the same front matter block).
   strict_front_matter_parsing: false
+
+# Mouse wheel must never change slides (trackball = accidental scrolls).
+# presenterm itself ignores the mouse, but foot and kitty turn wheel scrolls into
+# <up>/<down> key presses in full-screen apps ("alternate scroll mode"). So those
+# two keys are dropped from the defaults; everything else stays the default.
+# Navigate with j/k, h/l, left/right, page up/down or space.
+bindings:
+  next: ["l", "j", "<right>", "<page_down>", " "]
+  previous: ["h", "k", "<left>", "<page_up>"]
