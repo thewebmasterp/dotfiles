@@ -12,6 +12,12 @@ lock() {
     # shellcheck disable=SC1090
     [ -r "$colorScript" ] && source "$colorScript" && colorFlags=("${SWAYLOCK_COLOR_FLAGS[@]}")
 
+    # KeePassXC's "lock on session lock" never fires: swaylock sends no
+    # logind/ScreenSaver signal. Lock its databases explicitly; guarded so
+    # a screen lock never launches KeePassXC when it is not running, and
+    # time-limited so a hung KeePassXC can never delay the screen lock.
+    pgrep -xu "$USER" keepassxc >/dev/null && timeout 3 keepassxc --lock
+
     # No '&': swaylock -f daemonizes only AFTER the lock is established, so
     # callers (lock-blank, before-sleep) can rely on input being captured
     # the moment this returns.
